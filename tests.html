@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Contrôles V8</title><style>body{margin:0;font:14px monospace}iframe{border:0;display:block}#lab{display:flex;gap:5px;flex-wrap:wrap}p{margin:6px}</style><div id="lab"></div>
+<script>
+(async()=>{
+ for(let [w,h] of [[390,844],[320,640],[800,960],[1440,930],[850,990],[704,1024],[980,730],[1280,780],[1610,900]]){
+ let i=document.createElement('iframe'),f=document.createElement('div'),msg=document.createElement('p');
+ i.width=w;i.height=h;let z=Math.min(1,420/w);i.style.transformOrigin='top left';i.style.transform='scale('+z+')';f.style.width=w*z+'px';f.style.height=h*z+35+'px';
+ document.getElementById('lab').append(f);f.append(msg,i);
+ const issues=[]
+ for(let src of ['en.html','index.html']){
+ await new Promise(res=>{i.onload=res;i.src='dist/'+src});
+ let d=i.contentDocument,q=s=>d.querySelector(s),qq=s=>[...d.querySelectorAll(s)];
+ await d.fonts.ready;
+ for(let b of qq('.cases summary')){
+ if(!b.parentElement.open)b.click();
+ if(d.documentElement.scrollWidth>d.documentElement.clientWidth)issues.push('overflow');
+ }
+ if(!q('.logo img').naturalWidth)issues.push('logo');
+ if(!q('.cases details').open)q('.cases summary').click();
+ if(/Le hackathon|Inscriptions|Édition|Public|Le dernier jour/.test(d.body.innerText)&&src=='en.html')issues.push('FR');
+ if(/The hackathon|Registration|Second edition|The team|hours at/.test(d.body.innerText)&&src=='index.html')issues.push('EN');
+ let title=q('h1');if(title.offsetHeight>2.4*parseFloat(i.contentWindow.getComputedStyle(title).lineHeight))issues.push('titre');
+ }
+ msg.textContent=w+'px '+(issues.join(' ')||'OK');
+ if(w!==390&&w!==320&&w!==800)i.remove()
+ }
+})()
+</script>

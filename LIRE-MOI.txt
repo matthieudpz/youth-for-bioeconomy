@@ -1,0 +1,19 @@
+Youth for Bioeconomy · Maquette privée V9
+Ouvrir dist/index.html pour la version française et dist/en.html pour la version anglaise. Conserver dist/media avec les deux pages. Aucun service distant requis pour consulter les contenus. Le bouton Inscriptions mène aux informations disponibles. Aucun formulaire et aucun suivi.
+Pour modifier les textes dans template.html, utiliser la syntaxe [[français||anglais]]. Pour reconstruire les pages et le fichier autonome, lancer python3 build.py à la racine de cette archive. Les polices DM Sans (variable, axes graisse et taille optique) et Lora (variable, romain et italique), en sous-ensemble latin issu de Fontsource 5.3.1, et leurs licences SIL OFL 1.1 sont dans media/fonts.css.
+
+BYA.png est l’image originale de l’en-tête de la note 2027, sans retouche. Les pages utilisent bya-240.png, la même image réduite à 240 × 240 pixels.
+Vidéo d’illustration par Coup 53, ASMR field of wheat - nature, 2019.
+https://commons.wikimedia.org/wiki/File:ASMR_field_of_wheat_-_nature.webm
+https://creativecommons.org/licenses/by/3.0/
+Extrait de 12,5 secondes sans audio. WebM VP9 1920 × 1080 à 30 images/s extrait sans réencodage, MP4 H.264 de secours à la même définition, réencodé en V9 avec un débit plafonné à 3,6 Mbit/s (5,9 Mo au lieu de 12 Mo). Recadrage selon l’écran et première image fixe du film. En portrait sur téléphone, un plan de 936 × 1 080 pixels est extrait de la vidéo WebM, avec un filtrage léger des blocs de compression et un renforcement local de la netteté. Pour le régénérer, lancer sh mobile.sh avec FFmpeg puis python3 build.py. Le champ ne représente pas spécifiquement le campus.
+Photo du groupe et palmarès 2026 issus du bilan officiel d’AgroParisTech.
+https://www.agroparistech.fr/actualites/24-heures-pour-innover-au-service-vivant
+La photo est incluse pour la revue privée. Vérifier les droits de diffusion publique avec AgroParisTech avant toute mise en ligne, ainsi que les dates, le lien d’inscription et les langues des ateliers.
+
+Défilement fluide sur ordinateur par Lenis (licence MIT), inclus dans media/lenis.min.js.
+
+BANDEAU PARTENAIRES
+Dans template.html, section class="partners". Pour mettre un logo à la place du nom :
+remplacer <span class="mark">AgroParisTech</span> par <img src="media/agroparistech.svg" alt="AgroParisTech">
+(ajouter le fichier dans media/ et dans la liste des fichiers de build.py). Un partenaire = un <li>.
